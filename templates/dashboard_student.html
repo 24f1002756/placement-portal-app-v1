@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+            <title>Student Dashboard</title>
+    </head>
+    <body>
+
+        <h2> Student Dashboard</h2>
+
+        <h3> Available drives</h3>
+        {% if drives %}
+            {% for drive in drives %}
+            <div>
+                <h4> {{ drive["job_title"] }}</h4>
+                <p> Description: {{ drive["job_desc"] }}</p>
+                <p> Deadline: {{ drive["deadline"] }}</p>
+
+                <a href = "/student/apply/{{ drive['id'] }}"> Apply </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p> No drives available right now</p>
+        {% endif %}
+
+    <a href = "/loguout"> Logout</a>
+    </body>
+</html>

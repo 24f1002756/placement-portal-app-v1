@@ -3,14 +3,14 @@ import sqlite3
 DB_path = "placement.db"
 
 def connect_to_db():
-    conn = sqlite3.connect(DB_path)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON;")
-    return conn
+    db = sqlite3.connect(DB_path)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON;")
+    return db
 
 def create_tables():
-    conn = connect_to_db()
-    cur = conn.cursor()
+    db = connect_to_db()
+    cur = db.cursor()
 
     cur.execute("""CREATE TABLE IF NOT EXISTS admin( 
                 id INTEGER PRIMARY KEY UNIQUE,
@@ -74,8 +74,18 @@ def create_tables():
                 FOREIGN KEY(drive_id) REFERENCES drive(id)
                 );""")  #placement table
      
-    conn.commit()
-    conn.close()
+    db.commit()
 
+def add_admin_data():
+
+    db = connect_to_db()
+    cur = db.cursor()
+    username = 'admin'
+    password = '1111'
+    cur.execute('INSERT INTO admin (username,password) VALUES (?,?)',(username,password))
+
+    db.commit()
+ 
 if __name__ == "__main__":
     create_tables()
+    add_admin_data()

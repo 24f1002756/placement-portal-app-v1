@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Company Dashboard</title>
+
+</head>
+<body>
+    <h2> Current drives</h2>
+    {%if drives%}
+    
+        {%for drive in drives%}
+            <div>
+                {{drive["job_title"]}}
+                <p> Status:  {{drive["status"]}}</p>
+                <p> Deadline: {{ drive["deadline']}}</p>
+
+                <a href = '/company/view_applicants/{{ drive ['id']}}'> View applicants</a>
+            </div>
+        {% endfor %}
+    {% else %}
+    <p> No drives created</p>
+    {% endif %}
+
+    <a href="/logout"> Logout </a>
+</body>
+</html>
