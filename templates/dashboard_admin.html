@@ -6,21 +6,39 @@
     </head>
     <body>
 
-        <h2> Pending Companies</h2>
+  <h2>Admin Dashboard</h2>
 
-        {%if companies%}
+        <h3>Pending Companies</h3>
+
         <ul>
-            {% for company in companies %}
-            <li>
-                {{ company["username"]}}
-                <a href="/admin/approval{{company['id']}}"> Approve </a>
-            </li>
-            {%endfor%}
-        </ul>
-        {%else%}
-        <p>No pending companies</p>
-        {%endif%}
+        {% for company in pending %}
+        <li>
+            {{ company.username }}
 
+            <a href="/admin/approve/{{ company.id }}">
+                <button>Approve</button>
+            </a>
+        </li>
+        {% endfor %}
+        </ul>
+
+
+        <h3>All Companies</h3>
+
+        <ul>
+        {% for company in companies %}
+        <li>{{ company.username }} - {{ company.approval_status }}</li>
+        {% endfor %}
+        </ul>
+
+
+        <h3>Students</h3>
+
+        <ul>
+        {% for student in students %}
+        <li>{{ student.name }} | {{ student.branch }} | {{ student.cgpa }}</li>
+        {% endfor %}
+        </ul>
         <a href = "/logout"> Logout</a>
     </body>
 </html>

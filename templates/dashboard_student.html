@@ -1,27 +1,97 @@
-<!DOCTYPE html>
-<html>
-    <head>
-            <title>Student Dashboard</title>
-    </head>
-    <body>
+{% extends "base_student.html" %}
+{% block title %}Dashboard{% endblock %}
 
-        <h2> Student Dashboard</h2>
+{% block content %}
 
-        <h3> Available drives</h3>
-        {% if drives %}
-            {% for drive in drives %}
-            <div>
-                <h4> {{ drive["job_title"] }}</h4>
-                <p> Description: {{ drive["job_desc"] }}</p>
-                <p> Deadline: {{ drive["deadline"] }}</p>
+<div class="profile-card">
+    <div class="profile-name">{{ student["name"] }}</div>
+    <div class="profile-roll">
+        {{ student["student_roll"] }} &nbsp;·&nbsp; {{ student["branch"] }} &nbsp;·&nbsp; Year {{ student["year"] }}
+    </div>
 
-                <a href = "/student/apply/{{ drive['id'] }}"> Apply </a>
-            </div>
-            {% endfor %}
-        {% else %}
-            <p> No drives available right now</p>
+    <div class="profile-meta">
+        <div class="profile-meta-item">
+            <span class="meta-label">CGPA</span>
+            <span class="meta-value">{{ student["cgpa"] or "—" }}</span>
+        </div>
+        <div class="profile-meta-item">
+            <span class="meta-label">Email</span>
+            <span class="meta-value">{{ student["email"] or "—" }}</span>
+        </div>
+        <div class="profile-meta-item">
+            <span class="meta-label">Phone</span>
+            <span class="meta-value">{{ student["phone"] }}</span>
+        </div>
+        {% if student["linkedin"] %}
+        <div class="profile-meta-item">
+            <span class="meta-label">LinkedIn</span>
+            <span class="meta-value">
+                <a href="{{ student['linkedin'] }}" target="_blank" style="color:var(--gold-light);">View Profile →</a>
+            </span>
+        </div>
         {% endif %}
+    </div>
 
-    <a href = "/loguout"> Logout</a>
-    </body>
-</html>
+    {% if student["skills"] %}
+    <div class="skills-section">
+        <div class="skills-label">Skills</div>
+        <div class="skills-list">
+            {% for skill in student["skills"].split(',') %}
+                {% if skill.strip() %}
+                    <span class="skill-tag">{{ skill.strip() }}</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="profile-actions">
+        <a href="/student/edit-profile" class="btn btn-gold btn-sm">Edit Profile</a>
+        <a href="/student/history" class="btn btn-outline btn-sm" style="color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.2);">My Applications</a>
+    </div>
+</div>
+
+<div class="stats-strip">
+    <div class="stat-box">
+        <div class="stat-number">{{ stats["total"] or 0 }}</div>
+        <div class="stat-label">Applied</div>
+    </div>
+    <div class="stat-box gold">
+        <div class="stat-number">{{ stats["shortlisted"] or 0 }}</div>
+        <div class="stat-label">Shortlisted</div>
+    </div>
+    <div class="stat-box green">
+        <div class="stat-number">{{ stats["selected"] or 0 }}</div>
+        <div class="stat-label">Selected</div>
+    </div>
+    <div class="stat-box red">
+        <div class="stat-number">{{ stats["rejected"] or 0 }}</div>
+        <div class="stat-label">Rejected</div>
+    </div>
+</div>
+
+<div class="section-title">Hiring Companies</div>
+
+{% if companies %}
+    <div class="company-grid">
+        {% for company in companies %}
+        <a href="/student/company/{{ company['id'] }}" class="company-card">
+            <div class="company-initial">{{ company["username"][0].upper() }}</div>
+            <div class="company-name">{{ company["username"] }}</div>
+            <div class="company-meta">
+                {% if company["website"] %}{{ company["website"] }}{% endif %}
+                {% if company["hr_contact"] %}<br>HR: {{ company["hr_contact"] }}{% endif %}
+            </div>
+            <div class="view-link">View Drives →</div>
+        </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🏢</div>
+        <h3>No companies yet</h3>
+        <p>No approved companies are available at the moment. Check back soon.</p>
+    </div>
+{% endif %}
+
+{% endblock %}

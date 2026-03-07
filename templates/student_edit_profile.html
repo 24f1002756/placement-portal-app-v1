@@ -1,0 +1,50 @@
+{% extends "base_student.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+<a href="/dashboard/student" class="back-link">← Back to Dashboard</a>
+
+<div class="page-header">
+    <h1>Edit Profile</h1>
+    <div class="subtitle">Keep your profile updated for better placement opportunities</div>
+</div>
+
+<div class="form-card" style="max-width:600px; margin:0;">
+    <div class="form-header">
+        <h1>{{ student["name"] }}</h1>
+        <p>{{ student["student_roll"] }} &nbsp;·&nbsp; {{ student["branch"] }}</p>
+    </div>
+
+    <div class="form-body">
+        <form method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" value="{{ student['phone'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label>CGPA <span class="label-hint">(0 – 10)</span></label>
+                    <input type="number" name="cgpa" value="{{ student['cgpa'] or '' }}" step="0.01" min="0" max="10" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Skills <span class="label-hint">(comma-separated)</span></label>
+                <input type="text" name="skills" value="{{ student['skills'] or '' }}" placeholder="e.g. Python, React, SQL">
+            </div>
+
+            <div class="form-group">
+                <label>LinkedIn URL</label>
+                <input type="url" name="linkedin" value="{{ student['linkedin'] or '' }}" placeholder="https://linkedin.com/in/yourprofile">
+            </div>
+
+            <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="/dashboard/student" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

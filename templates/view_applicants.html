@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> View Applicants</title>
+    </head>
+    <body>
+        <h2>Applicants</h2>
+
+        <ul>
+        {% for student in applicants %}
+            <li>
+                {{ student.name }} | {{ student.branch }} | {{ student.cgpa }}
+            </li>
+        {% endfor %}
+        </ul>
+    </body>
+</html>
