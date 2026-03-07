@@ -1,17 +1,97 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title> View Applicants</title>
-    </head>
-    <body>
-        <h2>Applicants</h2>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants — Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
-        <ul>
-        {% for student in applicants %}
-            <li>
-                {{ student.name }} | {{ student.branch }} | {{ student.cgpa }}
-            </li>
-        {% endfor %}
-        </ul>
-    </body>
+<nav class="navbar">
+    <a class="nav-brand" href="/dashboard/company">Placement <span>Portal</span></a>
+    <div class="nav-links">
+        <a href="/dashboard/company">← Back</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>Applicants</h1>
+        <div class="subtitle">{{ applicants | length }} student(s) applied to this drive</div>
+    </div>
+
+    {% if applicants %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll</th>
+                        <th>Branch</th>
+                        <th>CGPA</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in applicants %}
+                    <tr>
+                        <td><strong>{{ student["name"] }}</strong></td>
+                        <td>{{ student["student_roll"] }}</td>
+                        <td>{{ student["branch"] }}</td>
+                        <td>{{ student["cgpa"] or "—" }}</td>
+                        <td>{{ student["phone"] }}</td>
+                        <td>
+                            {% if student["status"] == "Applied" %}
+                                <span class="badge badge-applied">Applied</span>
+                            {% elif student["status"] == "Shortlisted" %}
+                                <span class="badge badge-shortlisted">Shortlisted</span>
+                            {% elif student["status"] == "Selected" %}
+                                <span class="badge badge-selected">Selected</span>
+                            {% elif student["status"] == "Rejected" %}
+                                <span class="badge badge-rejected">Rejected</span>
+                            {% else %}
+                                <span class="badge badge-applied">{{ student["status"] }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="/company/update_status/{{ student['application_id'] }}" style="display:flex; gap:0.5rem; align-items:center;">
+                                <select name="status" class="status-select">
+                                    <option value="Applied"     {% if student["status"] == "Applied"     %}selected{% endif %}>Applied</option>
+                                    <option value="Shortlisted" {% if student["status"] == "Shortlisted" %}selected{% endif %}>Shortlisted</option>
+                                    <option value="Selected"    {% if student["status"] == "Selected"    %}selected{% endif %}>Selected</option>
+                                    <option value="Rejected"    {% if student["status"] == "Rejected"    %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">👥</div>
+            <h3>No applicants yet</h3>
+            <p>No students have applied to this drive yet.</p>
+        </div>
+    {% endif %}
+
+</div>
+</body>
 </html>

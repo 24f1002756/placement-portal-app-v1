@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Drive — Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="nav-brand" href="/dashboard/company">Placement <span>Portal</span></a>
+    <div class="nav-links">
+        <a href="/dashboard/company">← Back</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<div class="page-container">
+    <div class="form-card" style="max-width:600px; margin:0;">
+        <div class="form-header">
+            <h1>Create Placement Drive</h1>
+            <p>Drives require admin approval before becoming visible to students</p>
+        </div>
+
+        <div class="form-body">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="job_title" required placeholder="e.g. Software Engineer">
+                </div>
+
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea name="job_desc" placeholder="Describe the role, responsibilities, etc."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Salary (₹ per annum)</label>
+                        <input type="number" name="salary" required min="0" placeholder="e.g. 800000">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" name="location" required placeholder="e.g. Bangalore">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Eligibility Criteria</label>
+                    <input type="text" name="eligibility_criteria" required placeholder="e.g. CGPA ≥ 7.5, CSE/IT only">
+                </div>
+
+                <div class="form-group">
+                    <label>Application Deadline</label>
+                    <input type="date" name="deadline">
+                </div>
+
+                <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+                    <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                    <a href="/dashboard/company" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

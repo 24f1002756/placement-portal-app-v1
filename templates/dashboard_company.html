@@ -1,26 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title> Company Dashboard</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard — Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h2> Current drives</h2>
-    {%if drives%}
-    
-        {%for drive in drives%}
-            <div>
-                {{drive["job_title"]}}
-                <p> Status:  {{drive["status"]}}</p>
-                <p> Deadline: {{ drive["deadline']}}</p>
 
-                <a href = '/company/view_applicants/{{ drive ['id']}}'> View applicants</a>
+<nav class="navbar">
+    <a class="nav-brand" href="/dashboard/company">Placement <span>Portal</span></a>
+    <div class="nav-links">
+        <a href="/company/create_drive">+ New Drive</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>Your Placement Drives</h1>
+    </div>
+
+    {% if drives %}
+        <div class="drive-list">
+            {% for drive in drives %}
+            <div class="drive-card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+                    <div>
+                        <div class="drive-title">{{ drive["job_title"] }}</div>
+                        <div class="drive-tags">
+                            <span class="tag salary">₹ {{ "{:,.0f}".format(drive["salary"]) }} / yr</span>
+                            <span class="tag location">📍 {{ drive["location"] }}</span>
+                            {% if drive["deadline"] %}
+                                <span class="tag deadline">Deadline: {{ drive["deadline"] }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;">
+                        {% if drive["approval_status"] == "approved" %}
+                            <span class="badge badge-selected">Approved</span>
+                        {% elif drive["approval_status"] == "rejected" %}
+                            <span class="badge badge-rejected">Rejected</span>
+                        {% else %}
+                            <span class="badge badge-shortlisted">Pending Approval</span>
+                        {% endif %}
+                        <a href="/company/view_applicants/{{ drive['id'] }}" class="btn btn-outline btn-sm">View Applicants</a>
+                    </div>
+                </div>
             </div>
-        {% endfor %}
+            {% endfor %}
+        </div>
     {% else %}
-    <p> No drives created</p>
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No drives yet</h3>
+            <p>Create your first placement drive to start receiving applications.</p>
+            <a href="/company/create_drive" class="btn btn-primary">Create Drive</a>
+        </div>
     {% endif %}
 
-    <a href="/logout"> Logout </a>
+</div>
 </body>
 </html>
