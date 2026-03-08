@@ -1,44 +1,176 @@
- <!DOCTYPE html>
-<html>
-    <head>
-        <title> Admin Dashboard</title>
-      
-    </head>
-    <body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
-  <h2>Admin Dashboard</h2>
+<nav class="navbar">
+    <a class="nav-brand" href="/dashboard/admin">Placement <span>Portal</span></a>
+    <div class="nav-links">
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</nav>
 
-        <h3>Pending Companies</h3>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
 
-        <ul>
-        {% for company in pending %}
-        <li>
-            {{ company.username }}
+<div class="page-container">
 
-            <a href="/admin/approve/{{ company.id }}">
-                <button>Approve</button>
-            </a>
-        </li>
-        {% endfor %}
-        </ul>
+    <div class="page-header">
+        <h1>Admin Dashboard</h1>
+    </div>
 
+    <div class="section-title">Pending Company Approvals</div>
 
-        <h3>All Companies</h3>
+    {% if pending %}
+        <div class="table-wrapper" style="margin-bottom:2rem;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>HR Contact</th>
+                        <th>Website</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for company in pending %}
+                    <tr>
+                        <td><strong>{{ company["username"] }}</strong></td>
+                        <td>{{ company["hr_contact"] or "—" }}</td>
+                        <td>{{ company["website"] or "—" }}</td>
+                        <td style="display:flex; gap:0.5rem;">
+                            <a href="/admin/approve/{{ company['id'] }}" class="btn btn-sm" style="background:var(--success-bg); color:var(--success); border:1px solid #b2d8c4;">Approve</a>
+                            <a href="/admin/reject/{{ company['id'] }}" class="btn btn-sm btn-danger">Reject</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted" style="margin-bottom:2rem;">No pending approvals.</p>
+    {% endif %}
 
-        <ul>
-        {% for company in companies %}
-        <li>{{ company.username }} - {{ company.approval_status }}</li>
-        {% endfor %}
-        </ul>
+    <div class="section-title">Placement Drives</div>
 
+    {% if drives %}
+        <div class="table-wrapper" style="margin-bottom:2rem;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Company</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for drive in drives %}
+                    <tr>
+                        <td><strong>{{ drive["job_title"] }}</strong></td>
+                        <td>{{ drive["company_name"] }}</td>
+                        <td>{{ drive["deadline"] or "—" }}</td>
+                        <td>
+                            {% if drive["approval_status"] == "approved" %}
+                                <span class="badge badge-selected">Approved</span>
+                            {% elif drive["approval_status"] == "rejected" %}
+                                <span class="badge badge-rejected">Rejected</span>
+                            {% else %}
+                                <span class="badge badge-shortlisted">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td style="display:flex; gap:0.5rem;">
+                            {% if drive["approval_status"] == "pending" %}
+                                <a href="/admin/approve_drive/{{ drive['id'] }}" class="btn btn-sm" style="background:var(--success-bg); color:var(--success); border:1px solid #b2d8c4;">Approve</a>
+                                <a href="/admin/reject_drive/{{ drive['id'] }}" class="btn btn-sm btn-danger">Reject</a>
+                            {% else %}
+                                <span class="muted">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted" style="margin-bottom:2rem;">No drives yet.</p>
+    {% endif %}
 
-        <h3>Students</h3>
+    <div class="section-title">All Companies</div>
 
-        <ul>
-        {% for student in students %}
-        <li>{{ student.name }} | {{ student.branch }} | {{ student.cgpa }}</li>
-        {% endfor %}
-        </ul>
-        <a href = "/logout"> Logout</a>
-    </body>
+    <div class="table-wrapper" style="margin-bottom:2rem;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>HR Contact</th>
+                    <th>Website</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for company in companies %}
+                <tr>
+                    <td><strong>{{ company["username"] }}</strong></td>
+                    <td>
+                        {% if company["approval_status"] == "approved" %}
+                            <span class="badge badge-selected">Approved</span>
+                        {% elif company["approval_status"] == "rejected" %}
+                            <span class="badge badge-rejected">Rejected</span>
+                        {% else %}
+                            <span class="badge badge-shortlisted">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ company["hr_contact"] or "—" }}</td>
+                    <td>{{ company["website"] or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">Registered Students</div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll</th>
+                    <th>Branch</th>
+                    <th>Year</th>
+                    <th>CGPA</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td><strong>{{ student["name"] }}</strong></td>
+                    <td>{{ student["student_roll"] }}</td>
+                    <td>{{ student["branch"] }}</td>
+                    <td>{{ student["year"] }}</td>
+                    <td>{{ student["cgpa"] or "—" }}</td>
+                    <td>{{ student["email"] or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
 </html>
