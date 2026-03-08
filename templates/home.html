@@ -1,24 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Placement Portal</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Placement Portal</title>
 </head>
 <body>
-
-<div class="home-hero">
-    <div class="home-content">
-        <h1>Your Career<br><em>Starts Here</em></h1>
-        <p>Connect with top companies, discover placement drives,<br>and track your applications — all in one place.</p>
-        <div class="home-actions">
-            <a href="/login" class="btn btn-gold">Login</a>
-            <a href="/register/student" class="btn btn-outline" style="color:rgba(255,255,255,0.8); border-color:rgba(255,255,255,0.25);">Register as Student</a>
-            <a href="/register/company" class="btn btn-outline" style="color:rgba(255,255,255,0.5); border-color:rgba(255,255,255,0.15); font-size:0.82rem;">Register Company</a>
-        </div>
-    </div>
+<div class="hero">
+  <h1>Placement <span>Portal</span></h1>
+  <p>Connecting students with opportunities, companies with talent.</p>
+  <div class="hero-btns">
+    <a href="/login" class="btn">Login</a>
+    <a href="/register/student" class="btn btn-outline-white">Register as Student</a>
+    <a href="/register/company" class="btn btn-outline-white">Register as Company</a>
+  </div>
 </div>
-
 </body>
 </html>

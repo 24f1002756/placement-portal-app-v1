@@ -1,54 +1,32 @@
 {% extends "base_student.html" %}
-{% block title %}{{ company["username"] }}{% endblock %}
+{% block title %}{{ company['username'] }} — Drives{% endblock %}
 
 {% block content %}
+<a href="/dashboard/student" style="font-size:.85rem;font-weight:600;">← Back to Dashboard</a>
 
-<a href="/dashboard/student" class="back-link">← Back to Dashboard</a>
-
-<div class="page-header">
-    <h1>{{ company["username"] }}</h1>
-    <div class="subtitle">
-        {% if company["website"] %}{{ company["website"] }}{% endif %}
-        {% if company["hr_contact"] %} &nbsp;·&nbsp; HR: {{ company["hr_contact"] }}{% endif %}
-    </div>
+<div style="margin:20px 0 24px;">
+  <h1>{{ company['username'] }}</h1>
+  {% if company['hr_contact'] %}<p>HR Contact: {{ company['hr_contact'] }}</p>{% endif %}
+  {% if company['website'] %}<p>Website: <a href="{{ company['website'] }}" target="_blank">{{ company['website'] }}</a></p>{% endif %}
 </div>
 
-<div class="section-title">Open Placement Drives</div>
+<h2 style="margin-bottom:16px;">Placement Drives</h2>
 
 {% if drives %}
-    <div class="drive-list">
-        {% for drive in drives %}
-        <div class="drive-card">
-            <div class="drive-title">{{ drive["job_title"] }}</div>
-            <div class="drive-company">{{ company["username"] }}</div>
-
-            <div class="drive-tags">
-                <span class="tag salary">₹ {{ "{:,.0f}".format(drive["salary"]) }} / yr</span>
-                <span class="tag location">📍 {{ drive["location"] }}</span>
-                {% if drive["deadline"] %}
-                    <span class="tag deadline">Deadline: {{ drive["deadline"] }}</span>
-                {% endif %}
-                {% if drive["eligibility_criteria"] %}
-                    <span class="tag cgpa">{{ drive["eligibility_criteria"] }}</span>
-                {% endif %}
-            </div>
-
-            {% if drive["job_desc"] %}
-                <p class="drive-snippet">
-                    {{ drive["job_desc"][:180] }}{% if drive["job_desc"]|length > 180 %}…{% endif %}
-                </p>
-            {% endif %}
-
-            <a href="/student/drive/{{ drive['id'] }}" class="btn btn-primary btn-sm">View & Apply →</a>
-        </div>
-        {% endfor %}
-    </div>
+  {% for drive in drives %}
+  <div class="drive-card">
+    <h3>{{ drive['job_title'] }}</h3>
+    <p>{{ drive['job_desc'] or '' }}</p>
+    <p style="font-size:.82rem;color:var(--ink-3);">
+      {{ drive['job_type'] or '' }}
+      {% if drive['salary'] %} · {{ drive['salary'] }}{% endif %}
+      {% if drive['location'] %} · {{ drive['location'] }}{% endif %}
+      · Deadline: {{ drive['deadline'] or 'TBD' }}
+    </p>
+    <a href="/student/drive/{{ drive['id'] }}" class="btn btn-sm" style="margin-top:12px;">View & Apply →</a>
+  </div>
+  {% endfor %}
 {% else %}
-    <div class="empty-state">
-        <div class="empty-icon">📋</div>
-        <h3>No active drives</h3>
-        <p>This company has no open drives right now. Check back later.</p>
-    </div>
+  <p style="color:var(--ink-3);">No active drives from this company right now.</p>
 {% endif %}
-
 {% endblock %}

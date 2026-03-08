@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{{ student['name'] }} – Profile</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a2e; }
+        .card { background: white; border-radius: 10px; padding: 28px; max-width: 680px; margin: 32px auto; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        h1 { font-size: 1.4rem; margin-bottom: 4px; }
+        .meta { color: #666; font-size: 0.875rem; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+        .field label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.4px; }
+        .field p { font-size: 0.9rem; margin: 2px 0 0; font-weight: 500; }
+        hr { border: none; border-top: 1px solid #f0f0f0; margin: 20px 0; }
+        .badge { padding: 2px 9px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+        .badge-Applied    { background: #dbeafe; color: #1e40af; }
+        .badge-Shortlisted{ background: #fef9c3; color: #854d0e; }
+        .badge-Selected   { background: #dcfce7; color: #166534; }
+        .badge-Rejected   { background: #fee2e2; color: #991b1b; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+        th, td { padding: 8px 10px; border-bottom: 1px solid #f0f0f0; text-align: left; }
+        th { color: #666; font-weight: 600; }
+        .resume-btn { display: inline-block; margin-top: 8px; padding: 8px 18px; background: #4f46e5; color: white; border-radius: 6px; text-decoration: none; font-size: 0.875rem; }
+        .resume-btn:hover { background: #3730a3; }
+        a.back { color: #4f46e5; text-decoration: none; font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <a class="back" href="javascript:history.back()">← Back</a>
+    <br><br>
+
+    <h1>{{ student['name'] }}</h1>
+    <p class="meta">{{ student['branch'] or '—' }} &bull; Year {{ student['year'] }} &bull; {{ student['email'] or '—' }}</p>
+
+    <div class="grid">
+        <div class="field">
+            <label>Roll Number</label>
+            <p>{{ student['student_roll'] }}</p>
+        </div>
+        <div class="field">
+            <label>Phone</label>
+            <p>{{ student['phone'] or '—' }}</p>
+        </div>
+        <div class="field">
+            <label>CGPA</label>
+            <p>{{ student['cgpa'] or '—' }}</p>
+        </div>
+        <div class="field">
+            <label>LinkedIn</label>
+            <p>
+                {% if student['linkedin'] %}
+                <a href="{{ student['linkedin'] }}" target="_blank">{{ student['linkedin'] }}</a>
+                {% else %}—{% endif %}
+            </p>
+        </div>
+        <div class="field" style="grid-column: span 2;">
+            <label>Skills</label>
+            <p>{{ student['skills'] or '—' }}</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3 style="font-size:0.95rem;margin-bottom:12px;">Resume</h3>
+    {% if student['resume'] %}
+    <a class="resume-btn" href="{{ url_for('static', filename='resumes/' + student['resume']) }}" target="_blank">📄 View Resume</a>
+    {% else %}
+    <p style="color:#aaa;font-size:0.875rem;">No resume uploaded.</p>
+    {% endif %}
+
+    <hr>
+
+    <h3 style="font-size:0.95rem;margin-bottom:12px;">Application History (Your Drives)</h3>
+    {% if applications %}
+    <table>
+        <thead><tr><th>Drive</th><th>Status</th><th>Update</th></tr></thead>
+        <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app['job_title'] }}</td>
+            <td><span class="badge badge-{{ app['status'] }}">{{ app['status'] }}</span></td>
+            <td>
+                <form method="POST" action="/company/update_status/{{ app['application_id'] }}" style="display:inline-flex;gap:6px;">
+                    <select name="status">
+                        <option {% if app.status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                        <option {% if app.status == 'Selected' %}selected{% endif %}>Selected</option>
+                        <option {% if app.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#aaa;font-size:0.875rem;">No applications for your drives.</p>
+    {% endif %}
+</div>
+</body>
+</html>

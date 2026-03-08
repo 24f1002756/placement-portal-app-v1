@@ -2,49 +2,36 @@
 {% block title %}Edit Profile{% endblock %}
 
 {% block content %}
+<div style="max-width:560px;">
+  <h2 style="margin-bottom:22px;">Edit Profile</h2>
 
-<a href="/dashboard/student" class="back-link">← Back to Dashboard</a>
-
-<div class="page-header">
-    <h1>Edit Profile</h1>
-    <div class="subtitle">Keep your profile updated for better placement opportunities</div>
+  <div class="card">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ student['phone'] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>CGPA</label>
+        <input type="text" name="cgpa" value="{{ student['cgpa'] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>Skills</label>
+        <input type="text" name="skills" value="{{ student['skills'] or '' }}" placeholder="e.g. Python, SQL, React">
+      </div>
+      <div class="form-group">
+        <label>LinkedIn</label>
+        <input type="text" name="linkedin" value="{{ student['linkedin'] or '' }}" placeholder="https://linkedin.com/in/you">
+      </div>
+      <div class="form-group">
+        <label>Resume <span style="font-weight:400;color:var(--ink-3)">(PDF / DOC / DOCX)</span></label>
+        {% if student['resume'] %}
+        <p style="font-size:.82rem;margin-bottom:6px;">Current: <a href="{{ url_for('static', filename='resumes/' + student['resume']) }}" target="_blank">View Resume</a></p>
+        {% endif %}
+        <input type="file" name="resume" accept=".pdf,.doc,.docx">
+      </div>
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
 </div>
-
-<div class="form-card" style="max-width:600px; margin:0;">
-    <div class="form-header">
-        <h1>{{ student["name"] }}</h1>
-        <p>{{ student["student_roll"] }} &nbsp;·&nbsp; {{ student["branch"] }}</p>
-    </div>
-
-    <div class="form-body">
-        <form method="POST">
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Phone Number</label>
-                    <input type="text" name="phone" value="{{ student['phone'] }}" required>
-                </div>
-                <div class="form-group">
-                    <label>CGPA <span class="label-hint">(0 – 10)</span></label>
-                    <input type="number" name="cgpa" value="{{ student['cgpa'] or '' }}" step="0.01" min="0" max="10" required>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>Skills <span class="label-hint">(comma-separated)</span></label>
-                <input type="text" name="skills" value="{{ student['skills'] or '' }}" placeholder="e.g. Python, React, SQL">
-            </div>
-
-            <div class="form-group">
-                <label>LinkedIn URL</label>
-                <input type="url" name="linkedin" value="{{ student['linkedin'] or '' }}" placeholder="https://linkedin.com/in/yourprofile">
-            </div>
-
-            <div style="display:flex; gap:1rem; margin-top:0.5rem;">
-                <button type="submit" class="btn btn-primary">Save Changes</button>
-                <a href="/dashboard/student" class="btn btn-outline">Cancel</a>
-            </div>
-        </form>
-    </div>
-</div>
-
 {% endblock %}

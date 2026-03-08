@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Admin Dashboard</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+        th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+        th { background: #f2f2f2; }
+        .search-bar { margin-bottom: 10px; }
+        .search-bar input { padding: 6px 10px; width: 260px; }
+        .badge-blacklisted { background: #c00; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 0.8em; }
+        .badge-ok { background: #2a2; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+<a href="/logout">Logout</a>
+<hr>
+
+<!-- PENDING COMPANIES -->
+<h3>Pending Companies</h3>
+{% if pending %}
+<ul>
+{% for company in pending %}
+<li>
+    <a href="/admin/company/{{ company.id }}">{{ company.username }}</a>
+    {% if company.blacklisted %}<span class="badge-blacklisted">Blacklisted</span>{% endif %}
+    &nbsp;
+    <a href="/admin/approve/{{ company.id }}"><button>Approve</button></a>
+    <a href="/admin/reject/{{ company.id }}"><button>Reject</button></a>
+    <a href="/admin/blacklist_company/{{ company.id }}">
+        <button>{{ 'Unblacklist' if company.blacklisted else 'Blacklist' }}</button>
+    </a>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No pending companies.</p>
+{% endif %}
+
+<hr>
+
+<!-- ALL COMPANIES -->
+<h3>All Companies</h3>
+<div class="search-bar">
+    <input type="text" id="companySearch" placeholder="Search companies..." onkeyup="filterTable('companyTable', this.value)">
+</div>
+<table id="companyTable">
+    <thead>
+        <tr><th>Name</th><th>HR Contact</th><th>Website</th><th>Approval</th><th>Blacklist</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for company in companies %}
+    <tr>
+        <td><a href="/admin/company/{{ company.id }}">{{ company.username }}</a></td>
+        <td>{{ company.hr_contact }}</td>
+        <td>{{ company.website }}</td>
+        <td>{{ company.approval_status }}</td>
+        <td>
+            {% if company.blacklisted %}
+                <span class="badge-blacklisted">Blacklisted</span>
+            {% else %}
+                <span class="badge-ok">Active</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="/admin/blacklist_company/{{ company.id }}">
+                <button>{{ 'Unblacklist' if company.blacklisted else 'Blacklist' }}</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<!-- PLACEMENT DRIVES -->
+<h3>Placement Drives</h3>
+<div class="search-bar">
+    <input type="text" id="driveSearch" placeholder="Search drives..." onkeyup="filterTable('driveTable', this.value)">
+</div>
+<table id="driveTable">
+    <thead>
+        <tr><th>Job Title</th><th>Company</th><th>Deadline</th><th>Approval</th><th>Blacklist</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for drive in drives %}
+    <tr>
+        <td><a href="/admin/drive/{{ drive['id'] }}">{{ drive["job_title"] }}</a></td>
+        <td>{{ drive["company_name"] }}</td>
+        <td>{{ drive["deadline"] }}</td>
+        <td>{{ drive["approval_status"] }}</td>
+        <td>
+            {% if drive["blacklisted"] %}
+                <span class="badge-blacklisted">Frozen</span>
+            {% else %}
+                <span class="badge-ok">Active</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if drive["approval_status"] == "pending" %}
+            <a href="/admin/approve_drive/{{ drive['id'] }}"><button>Approve</button></a>
+            <a href="/admin/reject_drive/{{ drive['id'] }}"><button>Reject</button></a>
+            {% endif %}
+            <a href="/admin/blacklist_drive/{{ drive['id'] }}">
+                <button>{{ 'Unfreeze' if drive["blacklisted"] else 'Freeze' }}</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<!-- STUDENTS -->
+<h3>Students</h3>
+<div class="search-bar">
+    <input type="text" id="studentSearch" placeholder="Search students..." onkeyup="filterTable('studentTable', this.value)">
+</div>
+<table id="studentTable">
+    <thead>
+        <tr><th>Name</th><th>Roll No.</th><th>Branch</th><th>Year</th><th>CGPA</th><th>Blacklist</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.student_roll }}</td>
+        <td>{{ student.branch }}</td>
+        <td>{{ student.year }}</td>
+        <td>{{ student.cgpa }}</td>
+        <td>
+            {% if student.blacklisted %}
+                <span class="badge-blacklisted">Blacklisted</span>
+            {% else %}
+                <span class="badge-ok">Active</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="/admin/blacklist_student/{{ student.id }}">
+                <button>{{ 'Unblacklist' if student.blacklisted else 'Blacklist' }}</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<script>
+function filterTable(tableId, query) {
+    const q = query.toLowerCase();
+    document.querySelectorAll('#' + tableId + ' tbody tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+</script>
+
+</body>
+</html>

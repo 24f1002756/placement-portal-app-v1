@@ -1,66 +1,31 @@
 {% extends "base_student.html" %}
-{% block title %}My Applications{% endblock %}
+{% block title %}Application History{% endblock %}
 
 {% block content %}
+<h2 style="margin-bottom:20px;">Application History</h2>
 
-<div class="page-header">
-    <h1>My Applications</h1>
-    <div class="subtitle">Track the status of all your placement applications</div>
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Date Applied</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for app in applications %}
+    <tr>
+      <td style="font-weight:500;color:var(--ink);">{{ app['company_name'] }}</td>
+      <td>{{ app['job_title'] }}</td>
+      <td style="color:var(--ink-3);font-size:.82rem;">{{ app['application_date'][:10] if app['application_date'] else '—' }}</td>
+      <td><span class="status {{ app['status'] }}">{{ app['status'] }}</span></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" style="color:var(--ink-3);text-align:center;padding:24px;">No applications yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
 </div>
-
-{% if applications %}
-    <div class="table-wrapper">
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>Company</th>
-                    <th>Role</th>
-                    <th>Applied On</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for app in applications %}
-                <tr>
-                    <td><strong>{{ app["company_name"] }}</strong></td>
-                    <td>{{ app["job_title"] }}</td>
-                    <td class="muted">{{ app["application_date"][:10] if app["application_date"] else "—" }}</td>
-                    <td>
-                        {% if app["status"] == "Applied" %}
-                            <span class="badge badge-applied">Applied</span>
-                        {% elif app["status"] == "Shortlisted" %}
-                            <span class="badge badge-shortlisted">Shortlisted</span>
-                        {% elif app["status"] == "Selected" %}
-                            <span class="badge badge-selected">Selected ✓</span>
-                        {% elif app["status"] == "Rejected" %}
-                            <span class="badge badge-rejected">Rejected</span>
-                        {% else %}
-                            <span class="badge badge-applied">{{ app["status"] }}</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        {% if app["status"] == "Applied" %}
-                            <form method="POST" action="/student/withdraw/{{ app['id'] }}"
-                                  onsubmit="return confirm('Withdraw this application?')">
-                                <button type="submit" class="btn btn-danger btn-sm">Withdraw</button>
-                            </form>
-                        {% else %}
-                            <span class="muted">—</span>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-{% else %}
-    <div class="empty-state">
-        <div class="empty-icon">📄</div>
-        <h3>No applications yet</h3>
-        <p>You haven't applied to any drives. Browse companies to get started.</p>
-        <a href="/dashboard/student" class="btn btn-primary">Browse Companies</a>
-    </div>
-{% endif %}
-
 {% endblock %}
