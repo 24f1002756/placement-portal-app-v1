@@ -71,9 +71,6 @@
   <!-- ALL COMPANIES -->
   <div class="admin-section">
     <div class="section-title">All Companies</div>
-    <div class="search-bar">
-      <input type="text" placeholder="Search companies…" onkeyup="filterTable('companyTable', this.value)">
-    </div>
     <table id="companyTable">
       <thead>
         <tr><th>Name</th><th>HR Contact</th><th>Website</th><th>Approval</th><th>Status</th><th>Actions</th></tr>
@@ -109,9 +106,6 @@
   <!-- PLACEMENT DRIVES -->
   <div class="admin-section">
     <div class="section-title">Placement Drives</div>
-    <div class="search-bar">
-      <input type="text" placeholder="Search drives…" onkeyup="filterTable('driveTable', this.value)">
-    </div>
     <table id="driveTable">
       <thead>
         <tr><th>Job Title</th><th>Company</th><th>Deadline</th><th>Applicants</th><th>Approval</th><th>Status</th><th>Actions</th></tr>
@@ -150,9 +144,6 @@
   <!-- STUDENTS -->
   <div class="admin-section">
     <div class="section-title">Students</div>
-    <div class="search-bar">
-      <input type="text" placeholder="Search students…" onkeyup="filterTable('studentTable', this.value)">
-    </div>
     <table id="studentTable">
       <thead>
         <tr><th>Name</th><th>Roll No.</th><th>Branch</th><th>Year</th><th>CGPA</th><th>Status</th><th>Actions</th></tr>
@@ -181,15 +172,6 @@
   </div>
 
 </div>
-
-<script>
-function filterTable(tableId, query) {
-  const q = query.toLowerCase();
-  document.querySelectorAll('#' + tableId + ' tbody tr').forEach(row => {
-    row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
-  });
-}
-</script>
 
 </body>
 </html>

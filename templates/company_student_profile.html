@@ -27,7 +27,7 @@
 </head>
 <body>
 <div class="card">
-    <a class="back" href="javascript:history.back()">← Back</a>
+    <a class="back" href="/company/view_applicants/{{ applications[0]['drive_id'] if applications else '' }}">← Back</a>
     <br><br>
 
     <h1>{{ student['name'] }}</h1>

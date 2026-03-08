@@ -1,12 +1,8 @@
-/* ============================================================
-   PLACEMENT PORTAL — style.css
-   Professional / Enterprise aesthetic
-   Font: DM Sans (display) + Source Serif 4 (body accents)
-   ============================================================ */
+
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:wght@300;400;600&display=swap');
 
-/* ── Variables ─────────────────────────────────────────────── */
+
 :root {
   --bg:          #f4f5f7;
   --surface:     #ffffff;
@@ -17,7 +13,7 @@
   --ink-2:       #3d4d5c;
   --ink-3:       #7a8b99;
 
-  --accent:      #0a66c2;   /* LinkedIn blue */
+  --accent:      #0a66c2;   
   --accent-dark: #084f99;
   --accent-soft: #e8f0fb;
 
@@ -40,7 +36,6 @@
   --font:        'DM Sans', sans-serif;
 }
 
-/* ── Reset ──────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 15px; }
 
@@ -76,7 +71,7 @@ hr {
   margin: 1.5rem 0;
 }
 
-/* ── Layout helpers ─────────────────────────────────────────── */
+
 .page {
   max-width: 1080px;
   margin: 0 auto;
@@ -89,7 +84,6 @@ hr {
   padding: 32px 20px 60px;
 }
 
-/* ── Card ───────────────────────────────────────────────────── */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -98,7 +92,6 @@ hr {
   box-shadow: var(--shadow-sm);
 }
 
-/* ── Topbar / Navbar ────────────────────────────────────────── */
 .topbar,
 .navbar {
   position: sticky;
@@ -153,7 +146,7 @@ hr {
   text-decoration: none;
 }
 
-/* ── Section heading inside page ───────────────────────────── */
+
 .section-title {
   font-size: .7rem;
   font-weight: 700;
@@ -165,7 +158,7 @@ hr {
   border-bottom: 1px solid var(--border-soft);
 }
 
-/* ── Buttons ────────────────────────────────────────────────── */
+
 button,
 .btn {
   display: inline-flex;
@@ -218,7 +211,7 @@ button:active, .btn:active { transform: translateY(0); }
 .btn-amber   { background: #d97706; color: #fff; }
 .btn-amber:hover   { background: #b45309; }
 
-/* ── Forms ──────────────────────────────────────────────────── */
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -284,7 +277,7 @@ select { cursor: pointer; }
   margin-bottom: 16px;
 }
 
-/* ── Auth pages (login, register) ───────────────────────────── */
+
 .auth-wrapper {
   min-height: 100vh;
   display: flex;
@@ -381,7 +374,7 @@ select { cursor: pointer; }
   box-shadow: none;
 }
 
-/* ── Tables ─────────────────────────────────────────────────── */
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -417,7 +410,6 @@ tbody tr:hover td {
   background: #f9fafc;
 }
 
-/* ── Badges ─────────────────────────────────────────────────── */
 .badge {
   display: inline-block;
   padding: 3px 10px;
@@ -435,14 +427,14 @@ tbody tr:hover td {
 .badge-frozen,
 .badge-blacklisted{ background: var(--purple-soft); color: var(--purple); }
 
-/* Application status specific */
+
 .status { font-weight: 600; font-size: .82rem; }
 .status.Applied     { color: var(--accent); }
 .status.Shortlisted { color: var(--amber); }
 .status.Selected    { color: var(--green); }
 .status.Rejected    { color: var(--red); }
 
-/* ── Company dashboard ──────────────────────────────────────── */
+
 .drive-list { display: flex; flex-direction: column; gap: 14px; }
 
 .drive-item {
@@ -482,7 +474,6 @@ tbody tr:hover td {
   flex-shrink: 0;
 }
 
-/* ── Company navbar ─────────────────────────────────────────── */
 .company-nav {
   position: sticky;
   top: 0;
@@ -525,7 +516,7 @@ tbody tr:hover td {
   color: #fff;
 }
 
-/* ── Student dashboard grid ─────────────────────────────────── */
+
 .dashboard {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -572,7 +563,7 @@ tbody tr:hover td {
   font-weight: 600;
 }
 
-/* Company grid on student dashboard */
+
 .company-section h2 { margin-bottom: 16px; }
 
 .company-grid {
@@ -616,7 +607,7 @@ tbody tr:hover td {
   font-weight: 600;
 }
 
-/* ── Drive cards (student_company.html) ─────────────────────── */
+
 .drive-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -635,7 +626,7 @@ tbody tr:hover td {
 .drive-card h3 { font-size: 1rem; margin-bottom: 8px; }
 .drive-card p  { font-size: .875rem; margin-bottom: 4px; }
 
-/* Apply button / applied state */
+
 .apply-btn {
   background: var(--accent);
   color: #fff;
@@ -666,7 +657,7 @@ tbody tr:hover td {
   font-size: .875rem;
 }
 
-/* ── Search bar ─────────────────────────────────────────────── */
+
 .search-bar {
   position: relative;
   margin-bottom: 16px;
@@ -690,7 +681,6 @@ tbody tr:hover td {
   pointer-events: none;
 }
 
-/* ── Admin page sections ────────────────────────────────────── */
 .admin-section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -704,7 +694,6 @@ tbody tr:hover td {
   margin-bottom: 18px;
 }
 
-/* Pending list */
 .pending-list { list-style: none; }
 
 .pending-list li {
@@ -724,7 +713,7 @@ tbody tr:hover td {
   color: var(--ink);
 }
 
-/* ── Responsive tweaks ──────────────────────────────────────── */
+
 @media (max-width: 600px) {
   .topbar, .navbar { padding: 0 16px; }
   .container, .page { padding: 20px 14px 40px; }
