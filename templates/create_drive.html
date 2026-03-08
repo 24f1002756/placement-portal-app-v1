@@ -32,16 +32,40 @@
         </div>
         <div class="form-group">
           <label>Job Description</label>
-          <textarea name="job_desc" placeholder="Describe the role, responsibilities, and what you're looking for…"></textarea>
+          <textarea name="job_desc" placeholder="Describe the role and responsibilities…"></textarea>
         </div>
         <div class="form-group">
           <label>Eligibility Criteria</label>
           <input type="text" name="eligibility_criteria" required placeholder="e.g. CGPA ≥ 7.5, CSE / IT branches">
         </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px;">
+          <div class="form-group">
+            <label>Salary / CTC</label>
+            <input type="text" name="salary" placeholder="e.g. 6 LPA">
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location" placeholder="e.g. Bangalore">
+          </div>
+          <div class="form-group">
+            <label>Job Type</label>
+            <select name="job_type">
+              <option value="Full-time">Full-time</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Openings</label>
+            <input type="number" name="openings" min="1" placeholder="e.g. 10">
+          </div>
+        </div>
+
         <div class="form-group">
           <label>Application Deadline</label>
           <input type="date" name="deadline" id="deadline" required>
         </div>
+
         <div style="display:flex;gap:10px;margin-top:6px;">
           <button type="submit">Submit for Approval</button>
           <a href="/dashboard/company" class="btn btn-ghost">Cancel</a>

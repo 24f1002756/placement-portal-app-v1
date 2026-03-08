@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>{{ student['name'] }} — Admin</title>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>⚙ Admin — Student Detail</h1>
+  <a href="/dashboard/admin">← Dashboard</a>
+</div>
+
+<div class="page">
+
+  <a href="javascript:history.back()" style="font-size:.85rem;font-weight:600;">← Back</a>
+
+  <div class="card" style="margin:20px 0 24px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>
+        <h1 style="margin-bottom:6px;">
+          {{ student['name'] }}
+          {% if student['blacklisted'] %}<span class="badge badge-blacklisted" style="vertical-align:middle;">Blacklisted</span>
+          {% else %}<span class="badge badge-active" style="vertical-align:middle;">Active</span>{% endif %}
+        </h1>
+        <p style="color:var(--ink-3);font-size:.875rem;">{{ student['branch'] or '—' }} &bull; Year {{ student['year'] }} &bull; {{ student['email'] or '—' }}</p>
+      </div>
+      <a href="/admin/blacklist_student/{{ student['id'] }}" class="btn btn-sm {{ 'btn-ghost' if student['blacklisted'] else 'btn-dark' }}">
+        {{ 'Unblacklist' if student['blacklisted'] else 'Blacklist' }}
+      </a>
+    </div>
+
+    <hr style="margin:16px 0;">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <p style="font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px;">Roll Number</p>
+        <p style="font-weight:500;">{{ student['student_roll'] }}</p>
+      </div>
+      <div>
+        <p style="font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px;">Phone</p>
+        <p style="font-weight:500;">{{ student['phone'] or '—' }}</p>
+      </div>
+      <div>
+        <p style="font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px;">CGPA</p>
+        <p style="font-weight:500;">{{ student['cgpa'] or '—' }}</p>
+      </div>
+      <div style="min-width:0;">
+        <p style="font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px;">LinkedIn</p>
+        <p style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          {% if student['linkedin'] %}
+          <a href="{{ student['linkedin'] }}" target="_blank" title="{{ student['linkedin'] }}">{{ student['linkedin'] }}</a>
+          {% else %}—{% endif %}
+        </p>
+      </div>
+      <div style="grid-column:span 2;">
+        <p style="font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px;">Skills</p>
+        <p style="font-weight:500;">{{ student['skills'] or '—' }}</p>
+      </div>
+    </div>
+
+    {% if student['resume'] %}
+    <hr style="margin:16px 0;">
+    <a href="{{ url_for('static', filename='resumes/' + student['resume']) }}" target="_blank" class="btn btn-sm">📄 View Resume</a>
+    {% endif %}
+  </div>
+
+  <!-- APPLICATION HISTORY -->
+  <div class="admin-section">
+    <div class="section-title">Application History</div>
+    {% if applications %}
+    <table>
+      <thead>
+        <tr><th>Company</th><th>Drive</th><th>Date</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+      {% for app in applications %}
+      <tr>
+        <td>{{ app['company_name'] }}</td>
+        <td><a href="/admin/drive/{{ app['drive_id'] }}">{{ app['job_title'] }}</a></td>
+        <td style="color:var(--ink-3);font-size:.82rem;">{{ app['application_date'][:10] if app['application_date'] else '—' }}</td>
+        <td><span class="status {{ app['status'] }}">{{ app['status'] }}</span></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--ink-3);font-size:.875rem;">No applications yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+</html>

@@ -28,7 +28,7 @@
       <div class="company-card">
         <h3>{{ company['username'] }}</h3>
         <p>{{ company['hr_contact'] or '' }}</p>
-        <p>{{ company['website'] or '' }}</p>
+        <p style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ company['website'] }}">{{ company['website'] or '' }}</p>
         <a href="/student/company/{{ company['id'] }}">View Drives →</a>
       </div>
       {% endfor %}

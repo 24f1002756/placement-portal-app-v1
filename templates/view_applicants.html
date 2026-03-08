@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <title>Create Drive</title>
+  <title>Applicants</title>
 </head>
 <body>
 
@@ -17,42 +17,56 @@
 </nav>
 
 <div class="page">
-  <div style="max-width:580px;">
-    <h2 style="margin-bottom:22px;">Create Placement Drive</h2>
+  <h2 style="margin-bottom:20px;">Applicants</h2>
 
-    <div class="card">
-      {% if error %}
-      <div class="form-error">{{ error }}</div>
-      {% endif %}
-
-      <form method="POST">
-        <div class="form-group">
-          <label>Job Title</label>
-          <input type="text" name="job_title" required placeholder="e.g. Software Engineer Intern">
-        </div>
-        <div class="form-group">
-          <label>Job Description</label>
-          <textarea name="job_desc" placeholder="Describe the role, responsibilities, and what you're looking for…"></textarea>
-        </div>
-        <div class="form-group">
-          <label>Eligibility Criteria</label>
-          <input type="text" name="eligibility_criteria" required placeholder="e.g. CGPA ≥ 7.5, CSE / IT branches">
-        </div>
-        <div class="form-group">
-          <label>Application Deadline</label>
-          <input type="date" name="deadline" id="deadline" required>
-        </div>
-        <div style="display:flex;gap:10px;margin-top:6px;">
-          <button type="submit">Submit for Approval</button>
-          <a href="/dashboard/company" class="btn btn-ghost">Cancel</a>
-        </div>
-      </form>
-    </div>
+  {% if applicants %}
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Branch</th>
+          <th>CGPA</th>
+          <th>LinkedIn</th>
+          <th>Status</th>
+          <th>Update Status</th>
+          <th>Profile</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for student in applicants %}
+      <tr>
+        <td style="font-weight:500;color:var(--ink);">{{ student.name }}</td>
+        <td>{{ student.branch or '—' }}</td>
+        <td>{{ student.cgpa or '—' }}</td>
+        <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          {% if student.linkedin %}
+          <a href="{{ student.linkedin }}" target="_blank" title="{{ student.linkedin }}">{{ student.linkedin }}</a>
+          {% else %}—{% endif %}
+        </td>
+        <td><span class="status {{ student.status }}">{{ student.status }}</span></td>
+        <td>
+          <form method="POST" action="/company/update_status/{{ student['application_id'] }}" style="display:inline-flex;gap:6px;align-items:center;">
+            <select name="status" style="width:auto;">
+              <option {% if student.status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+              <option {% if student.status == 'Selected' %}selected{% endif %}>Selected</option>
+              <option {% if student.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+            </select>
+            <button type="submit" class="btn-sm">Update</button>
+          </form>
+        </td>
+        <td><a href="/company/student/{{ student.id }}" class="btn btn-ghost btn-sm">View Details</a></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
   </div>
+  {% else %}
+  <div class="card" style="text-align:center;padding:48px;color:var(--ink-3);">
+    <p>No applicants yet for this drive.</p>
+  </div>
+  {% endif %}
 </div>
 
-<script>
-  document.getElementById('deadline').min = new Date().toISOString().split('T')[0];
-</script>
 </body>
 </html>

@@ -48,9 +48,9 @@
         </div>
         <div class="field">
             <label>LinkedIn</label>
-            <p>
+            <p style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                 {% if student['linkedin'] %}
-                <a href="{{ student['linkedin'] }}" target="_blank">{{ student['linkedin'] }}</a>
+                <a href="{{ student['linkedin'] }}" target="_blank" title="{{ student['linkedin'] }}">{{ student['linkedin'] }}</a>
                 {% else %}—{% endif %}
             </p>
         </div>

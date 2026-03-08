@@ -1,22 +1,20 @@
 import sqlite3
 
-DATABASE = "placement.db"
+DB_PATH = "placement.db"
 
-
-def get_db():
-    db = sqlite3.connect(DATABASE)
+def connect_to_db():
+    db = sqlite3.connect(DB_PATH)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON;")
     return db
 
-
 def create_tables():
-    db  = get_db()
+    db = connect_to_db()
     cur = db.cursor()
 
     cur.execute("""
         CREATE TABLE IF NOT EXISTS admin (
-            id       INTEGER PRIMARY KEY UNIQUE,
+            id       INTEGER PRIMARY KEY,
             username TEXT NOT NULL UNIQUE,
             password TEXT NOT NULL
         )
@@ -24,44 +22,49 @@ def create_tables():
 
     cur.execute("""
         CREATE TABLE IF NOT EXISTS company (
-            id              INTEGER PRIMARY KEY UNIQUE,
+            id              INTEGER PRIMARY KEY,
             username        TEXT NOT NULL UNIQUE,
             password        TEXT NOT NULL,
             hr_contact      TEXT,
             website         TEXT,
-            approval_status TEXT DEFAULT 'pending'
+            approval_status TEXT DEFAULT 'pending',
+            blacklisted     INTEGER DEFAULT 0
         )
     """)
 
     cur.execute("""
         CREATE TABLE IF NOT EXISTS student (
-            id          INTEGER PRIMARY KEY UNIQUE,
-            name        TEXT NOT NULL,
+            id           INTEGER PRIMARY KEY,
+            name         TEXT NOT NULL,
             student_roll TEXT NOT NULL UNIQUE,
-            phone       TEXT NOT NULL UNIQUE,
-            password    TEXT NOT NULL,
-            year        TEXT NOT NULL,
-            email       TEXT UNIQUE,
-            branch      TEXT,
-            cgpa        REAL,
-            skills      TEXT DEFAULT '',
-            linkedin    TEXT DEFAULT ''
+            phone        TEXT NOT NULL UNIQUE,
+            password     TEXT NOT NULL,
+            year         TEXT NOT NULL,
+            email        TEXT UNIQUE,
+            branch       TEXT,
+            cgpa         REAL,
+            skills       TEXT,
+            linkedin     TEXT,
+            resume       TEXT,
+            blacklisted  INTEGER DEFAULT 0
         )
     """)
 
     cur.execute("""
         CREATE TABLE IF NOT EXISTS drive (
-            id                  INTEGER PRIMARY KEY UNIQUE,
-            company_id          INTEGER,
-            job_title           TEXT NOT NULL,
-            job_desc            TEXT,
+            id                   INTEGER PRIMARY KEY,
+            company_id           INTEGER,
+            job_title            TEXT NOT NULL,
+            job_desc             TEXT,
             eligibility_criteria TEXT NOT NULL,
-            deadline            DATE,
-            salary              REAL NOT NULL,
-            location            TEXT NOT NULL,
-            status              TEXT DEFAULT 'pending',
-            approval_status     TEXT DEFAULT 'pending',
-            created_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            deadline             DATE,
+            salary               TEXT,
+            location             TEXT,
+            job_type             TEXT,
+            openings             INTEGER,
+            approval_status      TEXT DEFAULT 'pending',
+            blacklisted          INTEGER DEFAULT 0,
+            created_at           TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (company_id) REFERENCES company(id) ON DELETE CASCADE
         )
     """)
@@ -94,26 +97,17 @@ def create_tables():
     """)
 
     db.commit()
+    db.close()
+    print("Tables created successfully.")
 
-    # add new columns to existing databases without breaking anything
-    for col, definition in [("skills", "TEXT DEFAULT ''"), ("linkedin", "TEXT DEFAULT ''")]:
-        try:
-            cur.execute(f"ALTER TABLE student ADD COLUMN {col} {definition}")
-            db.commit()
-        except Exception:
-            pass
-
-
-def seed_admin():
-    db = get_db()
-    try:
-        db.execute("INSERT INTO admin (username, password) VALUES (?, ?)", ("admin", "1111"))
-        db.commit()
-    except Exception:
-        pass
-
+def add_admin():
+    db = connect_to_db()
+    cur = db.cursor()
+    cur.execute("INSERT OR IGNORE INTO admin (username, password) VALUES (?, ?)", ("admin", "1111"))
+    db.commit()
+    db.close()
+    print("Admin user ready.")
 
 if __name__ == "__main__":
     create_tables()
-    seed_admin()
-    print("Done. Database is ready.")
+    add_admin()

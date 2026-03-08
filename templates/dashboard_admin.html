@@ -1,231 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a2e; }
-
-        .topbar {
-            background: #1a1a2e;
-            color: white;
-            padding: 0 32px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .topbar h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.5px; }
-        .topbar a { color: #aaa; text-decoration: none; font-size: 0.9rem; }
-        .topbar a:hover { color: white; }
-
-        .page { max-width: 1100px; margin: 32px auto; padding: 0 20px; }
-
-        .section { background: white; border-radius: 10px; padding: 24px; margin-bottom: 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-        .section h2 { font-size: 1rem; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
-
-        .search-input { padding: 7px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.875rem; width: 240px; margin-bottom: 14px; }
-        .search-input:focus { outline: none; border-color: #4f46e5; }
-
-        table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-        th { text-align: left; padding: 10px 12px; background: #f8f9fb; color: #666; font-weight: 600; border-bottom: 1px solid #e8e8e8; }
-        td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
-        tr:last-child td { border-bottom: none; }
-        tr:hover td { background: #fafafa; }
-
-        .badge {
-            display: inline-block;
-            padding: 2px 9px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-        .badge-active   { background: #dcfce7; color: #166534; }
-        .badge-pending  { background: #fef9c3; color: #854d0e; }
-        .badge-approved { background: #dbeafe; color: #1e40af; }
-        .badge-rejected { background: #fee2e2; color: #991b1b; }
-        .badge-frozen   { background: #f3e8ff; color: #6b21a8; }
-        .badge-blacklisted { background: #1a1a2e; color: white; }
-
-        .btn {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 5px;
-            font-size: 0.78rem;
-            font-weight: 500;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            margin-right: 4px;
-        }
-        .btn-approve  { background: #dcfce7; color: #166534; }
-        .btn-reject   { background: #fee2e2; color: #991b1b; }
-        .btn-blacklist{ background: #1a1a2e; color: white; }
-        .btn-unblacklist { background: #e0e7ff; color: #3730a3; }
-        .btn-view     { background: #f0f2f5; color: #444; }
-        .btn:hover { opacity: 0.85; }
-
-        .pending-list { list-style: none; }
-        .pending-list li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 0;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 0.875rem;
-        }
-        .pending-list li:last-child { border-bottom: none; }
-        .pending-name { font-weight: 600; flex: 1; }
-
-        .empty { color: #aaa; font-size: 0.875rem; padding: 8px 0; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Admin Dashboard</title>
 </head>
 <body>
 
 <div class="topbar">
-    <h1>⚙ Admin Dashboard</h1>
-    <a href="/logout">Logout →</a>
+  <h1>⚙ Admin Dashboard</h1>
+  <a href="/logout">Logout →</a>
 </div>
 
 <div class="page">
 
-    <!-- PENDING COMPANIES -->
-    <div class="section">
-        <h2>Pending Approvals</h2>
-        {% if pending %}
-        <ul class="pending-list">
-        {% for company in pending %}
-        <li>
-            <span class="pending-name">
-                <a href="/admin/company/{{ company.id }}" class="btn btn-view">{{ company.username }}</a>
-            </span>
-            {% if company.blacklisted %}<span class="badge badge-blacklisted">Blacklisted</span>{% endif %}
-            <a href="/admin/approve/{{ company.id }}" class="btn btn-approve">Approve</a>
-            <a href="/admin/reject/{{ company.id }}" class="btn btn-reject">Reject</a>
-            <a href="/admin/blacklist_company/{{ company.id }}" class="btn {{ 'btn-unblacklist' if company.blacklisted else 'btn-blacklist' }}">
-                {{ 'Unblacklist' if company.blacklisted else 'Blacklist' }}
-            </a>
-        </li>
+  <!-- PENDING COMPANIES -->
+  <div class="admin-section">
+    <div class="section-title">Pending Approvals</div>
+    {% if pending %}
+    <ul class="pending-list">
+      {% for company in pending %}
+      <li>
+        <span class="pending-name">
+          <a href="/admin/company/{{ company.id }}">{{ company.username }}</a>
+        </span>
+        {% if company.blacklisted %}<span class="badge badge-blacklisted">Blacklisted</span>{% endif %}
+        <a href="/admin/approve/{{ company.id }}" class="btn btn-success btn-sm">Approve</a>
+        <a href="/admin/reject/{{ company.id }}" class="btn btn-danger btn-sm">Reject</a>
+        <a href="/admin/blacklist_company/{{ company.id }}" class="btn btn-sm {{ 'btn-ghost' if company.blacklisted else 'btn-dark' }}">
+          {{ 'Unblacklist' if company.blacklisted else 'Blacklist' }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p style="color:var(--ink-3);font-size:.875rem;">No companies awaiting approval.</p>
+    {% endif %}
+  </div>
+
+  <!-- RECENT APPLICATIONS SUMMARY -->
+  <div class="admin-section">
+    <div class="section-title">Recent Applications</div>
+    {% if recent_applications %}
+    <div style="padding:0;overflow:hidden;">
+      <table>
+        <thead>
+          <tr><th>Student</th><th>Branch</th><th>CGPA</th><th>Drive</th><th>Company</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+        {% for app in recent_applications %}
+        <tr>
+          <td style="font-weight:500;color:var(--ink);">{{ app['student_name'] }}</td>
+          <td>{{ app['branch'] or '—' }}</td>
+          <td>{{ app['cgpa'] or '—' }}</td>
+          <td><a href="/admin/drive/{{ app['drive_id'] }}">{{ app['job_title'] }}</a></td>
+          <td>{{ app['company_name'] }}</td>
+          <td><span class="status {{ app['status'] }}">{{ app['status'] }}</span></td>
+          <td style="color:var(--ink-3);font-size:.8rem;">{{ app['application_date'][:10] if app['application_date'] else '—' }}</td>
+        </tr>
         {% endfor %}
-        </ul>
-        {% else %}
-        <p class="empty">No companies awaiting approval.</p>
-        {% endif %}
+        </tbody>
+      </table>
     </div>
+    {% else %}
+    <p style="color:var(--ink-3);font-size:.875rem;">No applications yet.</p>
+    {% endif %}
+  </div>
 
-    <!-- ALL COMPANIES -->
-    <div class="section">
-        <h2>All Companies</h2>
-        <input class="search-input" type="text" placeholder="Search companies…" onkeyup="filterTable('companyTable', this.value)">
-        <table id="companyTable">
-            <thead>
-                <tr><th>Name</th><th>HR Contact</th><th>Website</th><th>Approval</th><th>Status</th><th>Actions</th></tr>
-            </thead>
-            <tbody>
-            {% for company in companies %}
-            <tr>
-                <td><a href="/admin/company/{{ company.id }}" style="color:#4f46e5;text-decoration:none;font-weight:500;">{{ company.username }}</a></td>
-                <td>{{ company.hr_contact or '—' }}</td>
-                <td>{{ company.website or '—' }}</td>
-                <td>
-                    {% if company.approval_status == 'approved' %}<span class="badge badge-approved">Approved</span>
-                    {% elif company.approval_status == 'rejected' %}<span class="badge badge-rejected">Rejected</span>
-                    {% else %}<span class="badge badge-pending">Pending</span>{% endif %}
-                </td>
-                <td>
-                    {% if company.blacklisted %}<span class="badge badge-blacklisted">Blacklisted</span>
-                    {% else %}<span class="badge badge-active">Active</span>{% endif %}
-                </td>
-                <td>
-                    <a href="/admin/blacklist_company/{{ company.id }}" class="btn {{ 'btn-unblacklist' if company.blacklisted else 'btn-blacklist' }}">
-                        {{ 'Unblacklist' if company.blacklisted else 'Blacklist' }}
-                    </a>
-                </td>
-            </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+  <!-- ALL COMPANIES -->
+  <div class="admin-section">
+    <div class="section-title">All Companies</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search companies…" onkeyup="filterTable('companyTable', this.value)">
     </div>
+    <table id="companyTable">
+      <thead>
+        <tr><th>Name</th><th>HR Contact</th><th>Website</th><th>Approval</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      {% for company in companies %}
+      <tr>
+        <td><a href="/admin/company/{{ company.id }}" style="font-weight:500;">{{ company.username }}</a></td>
+        <td>{{ company.hr_contact or '—' }}</td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <a href="{{ company.website }}" target="_blank" title="{{ company.website }}">{{ company.website or '—' }}</a>
+        </td>
+        <td>
+          {% if company.approval_status == 'approved' %}<span class="badge badge-approved">Approved</span>
+          {% elif company.approval_status == 'rejected' %}<span class="badge badge-rejected">Rejected</span>
+          {% else %}<span class="badge badge-pending">Pending</span>{% endif %}
+        </td>
+        <td>
+          {% if company.blacklisted %}<span class="badge badge-blacklisted">Blacklisted</span>
+          {% else %}<span class="badge badge-active">Active</span>{% endif %}
+        </td>
+        <td>
+          <a href="/admin/blacklist_company/{{ company.id }}" class="btn btn-sm {{ 'btn-ghost' if company.blacklisted else 'btn-dark' }}">
+            {{ 'Unblacklist' if company.blacklisted else 'Blacklist' }}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
-    <!-- PLACEMENT DRIVES -->
-    <div class="section">
-        <h2>Placement Drives</h2>
-        <input class="search-input" type="text" placeholder="Search drives…" onkeyup="filterTable('driveTable', this.value)">
-        <table id="driveTable">
-            <thead>
-                <tr><th>Job Title</th><th>Company</th><th>Deadline</th><th>Approval</th><th>Status</th><th>Actions</th></tr>
-            </thead>
-            <tbody>
-            {% for drive in drives %}
-            <tr>
-                <td><a href="/admin/drive/{{ drive['id'] }}" style="color:#4f46e5;text-decoration:none;font-weight:500;">{{ drive["job_title"] }}</a></td>
-                <td>{{ drive["company_name"] }}</td>
-                <td>{{ drive["deadline"] or '—' }}</td>
-                <td>
-                    {% if drive["approval_status"] == 'approved' %}<span class="badge badge-approved">Approved</span>
-                    {% elif drive["approval_status"] == 'rejected' %}<span class="badge badge-rejected">Rejected</span>
-                    {% else %}<span class="badge badge-pending">Pending</span>{% endif %}
-                </td>
-                <td>
-                    {% if drive["blacklisted"] %}<span class="badge badge-frozen">Frozen</span>
-                    {% else %}<span class="badge badge-active">Active</span>{% endif %}
-                </td>
-                <td>
-                    {% if drive["approval_status"] == "pending" %}
-                    <a href="/admin/approve_drive/{{ drive['id'] }}" class="btn btn-approve">Approve</a>
-                    <a href="/admin/reject_drive/{{ drive['id'] }}" class="btn btn-reject">Reject</a>
-                    {% endif %}
-                    <a href="/admin/blacklist_drive/{{ drive['id'] }}" class="btn {{ 'btn-unblacklist' if drive['blacklisted'] else 'btn-blacklist' }}">
-                        {{ 'Unfreeze' if drive["blacklisted"] else 'Freeze' }}
-                    </a>
-                </td>
-            </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+  <!-- PLACEMENT DRIVES -->
+  <div class="admin-section">
+    <div class="section-title">Placement Drives</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search drives…" onkeyup="filterTable('driveTable', this.value)">
     </div>
+    <table id="driveTable">
+      <thead>
+        <tr><th>Job Title</th><th>Company</th><th>Deadline</th><th>Applicants</th><th>Approval</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      {% for drive in drives %}
+      <tr>
+        <td><a href="/admin/drive/{{ drive['id'] }}" style="font-weight:500;">{{ drive['job_title'] }}</a></td>
+        <td>{{ drive['company_name'] }}</td>
+        <td>{{ drive['deadline'] or '—' }}</td>
+        <td style="font-weight:600;color:var(--accent);">{{ drive['application_count'] }}</td>
+        <td>
+          {% if drive['approval_status'] == 'approved' %}<span class="badge badge-approved">Approved</span>
+          {% elif drive['approval_status'] == 'rejected' %}<span class="badge badge-rejected">Rejected</span>
+          {% else %}<span class="badge badge-pending">Pending</span>{% endif %}
+        </td>
+        <td>
+          {% if drive['blacklisted'] %}<span class="badge badge-frozen">Frozen</span>
+          {% else %}<span class="badge badge-active">Active</span>{% endif %}
+        </td>
+        <td style="display:flex;gap:4px;flex-wrap:wrap;">
+          {% if drive['approval_status'] == 'pending' %}
+          <a href="/admin/approve_drive/{{ drive['id'] }}" class="btn btn-success btn-sm">Approve</a>
+          <a href="/admin/reject_drive/{{ drive['id'] }}" class="btn btn-danger btn-sm">Reject</a>
+          {% endif %}
+          <a href="/admin/blacklist_drive/{{ drive['id'] }}" class="btn btn-sm {{ 'btn-ghost' if drive['blacklisted'] else 'btn-dark' }}">
+            {{ 'Unfreeze' if drive['blacklisted'] else 'Freeze' }}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
-    <!-- STUDENTS -->
-    <div class="section">
-        <h2>Students</h2>
-        <input class="search-input" type="text" placeholder="Search students…" onkeyup="filterTable('studentTable', this.value)">
-        <table id="studentTable">
-            <thead>
-                <tr><th>Name</th><th>Roll No.</th><th>Branch</th><th>Year</th><th>CGPA</th><th>Status</th><th>Actions</th></tr>
-            </thead>
-            <tbody>
-            {% for student in students %}
-            <tr>
-                <td>{{ student.name }}</td>
-                <td>{{ student.student_roll }}</td>
-                <td>{{ student.branch or '—' }}</td>
-                <td>{{ student.year }}</td>
-                <td>{{ student.cgpa or '—' }}</td>
-                <td>
-                    {% if student.blacklisted %}<span class="badge badge-blacklisted">Blacklisted</span>
-                    {% else %}<span class="badge badge-active">Active</span>{% endif %}
-                </td>
-                <td>
-                    <a href="/admin/blacklist_student/{{ student.id }}" class="btn {{ 'btn-unblacklist' if student.blacklisted else 'btn-blacklist' }}">
-                        {{ 'Unblacklist' if student.blacklisted else 'Blacklist' }}
-                    </a>
-                </td>
-            </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+  <!-- STUDENTS -->
+  <div class="admin-section">
+    <div class="section-title">Students</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search students…" onkeyup="filterTable('studentTable', this.value)">
     </div>
+    <table id="studentTable">
+      <thead>
+        <tr><th>Name</th><th>Roll No.</th><th>Branch</th><th>Year</th><th>CGPA</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      {% for student in students %}
+      <tr>
+        <td><a href="/admin/student/{{ student.id }}" style="font-weight:500;">{{ student.name }}</a></td>
+        <td>{{ student.student_roll }}</td>
+        <td>{{ student.branch or '—' }}</td>
+        <td>{{ student.year }}</td>
+        <td>{{ student.cgpa or '—' }}</td>
+        <td>
+          {% if student.blacklisted %}<span class="badge badge-blacklisted">Blacklisted</span>
+          {% else %}<span class="badge badge-active">Active</span>{% endif %}
+        </td>
+        <td>
+          <a href="/admin/blacklist_student/{{ student.id }}" class="btn btn-sm {{ 'btn-ghost' if student.blacklisted else 'btn-dark' }}">
+            {{ 'Unblacklist' if student.blacklisted else 'Blacklist' }}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
 </div>
 
 <script>
 function filterTable(tableId, query) {
-    const q = query.toLowerCase();
-    document.querySelectorAll('#' + tableId + ' tbody tr').forEach(row => {
-        row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
-    });
+  const q = query.toLowerCase();
+  document.querySelectorAll('#' + tableId + ' tbody tr').forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
 }
 </script>
 
