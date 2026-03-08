@@ -1,21 +1,52 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title> Login Page </title>
-    </head>
-    <body>
-        <h2>Login</h2>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
 
+<div class="form-card" style="width:100%; max-width:440px;">
+    <div class="form-header">
+        <h1>Welcome back</h1>
+        <p>Sign in to your placement portal account</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div style="padding: 1rem 2rem 0;">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {% if category == 'success' %}✓{% else %}✕{% endif %}
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="form-body">
         <form method="POST">
-            <label>Username</label>
-            <input type = "text" name = 'username' required>
-            <br>
-
-            <label>Password</label>
-            <input type = "password" name = "password" required>
-            <br>
-
-            <button type = "submit"> Login </button>
+            <div class="form-group">
+                <label>Roll Number / Username</label>
+                <input type="text" name="username" required placeholder="Enter your roll number or username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Enter your password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Sign In</button>
         </form>
-    </body>
+    </div>
+
+    <div class="form-footer" style="justify-content:center;">
+        <span style="font-size:0.85rem; color:var(--slate);">New student?</span>
+        <a href="/register/student" class="btn btn-outline btn-sm">Register</a>
+        <a href="/" class="btn btn-outline btn-sm">← Home</a>
+    </div>
+</div>
+
+</body>
 </html>
