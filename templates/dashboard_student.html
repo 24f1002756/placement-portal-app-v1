@@ -10,7 +10,7 @@
     <p>Year <span>{{ student['year'] }}</span></p>
     <p>Roll No. <span>{{ student['student_roll'] }}</span></p>
     <p>CGPA <span>{{ student['cgpa'] or '—' }}</span></p>
-    <p>Skills <span>{{ student['skills'] or '—' }}</span></p>
+    <p style="flex-direction:column;gap:4px;">  Skills <span style="font-weight:600;color:var(--ink);word-break:break-word;">  {{ student['skills'] or '—' }}</span></p>
     {% if student['linkedin'] %}
     <p>LinkedIn <span><a href="{{ student['linkedin'] }}" target="_blank">Profile</a></span></p>
     {% endif %}

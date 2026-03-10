@@ -9,7 +9,7 @@
   <h1 style="margin-bottom:16px;">{{ drive['job_title'] }}</h1>
 
   <div class="card" style="margin-bottom:20px;">
-    <p style="margin-bottom:12px;">{{ drive['job_desc'] or 'No description provided.' }}</p>
+    <p style="margin-bottom:12px; word-break:break-word; white-space:pre-wrap;">{{ drive['job_desc'] or 'No description provided.' }}</p>
     <p><strong>Eligibility:</strong> {{ drive['eligibility_criteria'] }}</p>
     {% if drive['salary'] %}<p><strong>Salary:</strong> {{ drive['salary'] }}</p>{% endif %}
     {% if drive['location'] %}<p><strong>Location:</strong> {{ drive['location'] }}</p>{% endif %}

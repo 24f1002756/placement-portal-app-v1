@@ -31,22 +31,26 @@ def home():
 
 @app.route('/register/company', methods=["GET", "POST"])
 def company_registration():
+    error = None
     if request.method == "POST":
         name       = request.form["Name"]
         password   = request.form["password"]
         hr_contact = request.form["HR_Contact"]
         website    = request.form["Website"]
 
-        db = connect_to_db()
-        cur = db.cursor()
-        cur.execute(
-            "INSERT INTO company (username, password, hr_contact, website, approval_status) VALUES (?,?,?,?,'pending')",
-            (name, password, hr_contact, website)
-        )
-        db.commit()
-        return redirect("/login")
-    return render_template("register_company.html")
+        try:
+            db = connect_to_db()
+            cur = db.cursor()
+            cur.execute(
+                "INSERT INTO company (username, password, hr_contact, website, approval_status) VALUES (?,?,?,?,'pending')",
+                (name, password, hr_contact, website)
+            )
+            db.commit()
+            return redirect("/login")
+        except sqlite3.IntegrityError:
+            error = "A company with that name already exists."
 
+    return render_template("register_company.html", error=error)
 
 @app.route('/register/student', methods=["GET", "POST"])
 def student_registration():
@@ -344,8 +348,7 @@ def create_drive():
                    (company_id, job_title, job_desc, eligibility_criteria,
                     deadline, salary, location, job_type, openings, approval_status)
                    VALUES (?,?,?,?,?,?,?,?,?,'pending')""",
-                (session["user_id"], title, desc, criteria,
-                 deadline, salary, location, job_type, openings)
+                (session["user_id"], title, desc, criteria,deadline, salary, location, job_type, openings)
             )
             db.commit()
             return redirect("/dashboard/company")
@@ -371,7 +374,7 @@ def company_view_student(student_id):
     cur = db.cursor()
     cur.execute("SELECT * FROM student WHERE id=?", (student_id,))
     student = cur.fetchone()
-    # get application status for this company's drives
+    
     cur.execute("""
         SELECT a.status, a.id AS application_id, d.job_title, a.drive_id FROM application a
         JOIN drive d ON a.drive_id = d.id
